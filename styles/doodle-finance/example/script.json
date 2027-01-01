@@ -1,0 +1,31 @@
+{
+  "title": "Your Money Isn't In The Bank",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "NPR, 14 Mar 2023, 'What to know about the Silicon Valley Bank collapse' (customers tried to withdraw as much as $42 billion on Thursday 9 March)",
+    "FDIC Chairman Gruenberg, Senate testimony, 28 Mar 2023 (California regulator closed SVB on 10 March 2023, FDIC named receiver)",
+    "FDIC deposit insurance: standard limit $250,000 per depositor, per insured bank, per ownership category"
+  ],
+  "lines": [
+    { "text": "So you put a hundred dollars in the bank.", "caps": "So you put | a *hundred dollars | in the *bank" },
+    { "text": "And it just sits there in a vault, right?", "caps": "And it just *sits there | in a *vault, right?" },
+    { "text": "Nope.", "caps": "*Nope." },
+    { "text": "The bank keeps a little bit,", "caps": "The bank keeps | a *little bit" },
+    { "text": "and lends the rest to some guy buying a house.", "caps": "and *lends the rest | to some guy | buying a *house" },
+    { "text": "And that works fine, as long as everybody stays calm.", "caps": "And that works *fine | as long as everybody | stays *calm" },
+    { "text": "But then one person gets nervous, and wants their cash back.", "caps": "But then *one person | gets *nervous | and wants their | *cash back" },
+    { "text": "So their neighbor does too, and suddenly the whole town is in line.", "caps": "So their *neighbor | does too | and suddenly | the *whole town | is in *line" },
+    { "text": "That's called a bank run.", "caps": "That's called | a *bank run" },
+    { "text": "In twenty twenty-three, customers tried to pull forty-two billion dollars", "caps": "In *2023 | customers tried to pull | *$42 billion" },
+    { "text": "out of Silicon Valley Bank, in one single day.", "caps": "out of Silicon | Valley *Bank | in one *single day" },
+    { "text": "By the next day, it was gone.", "caps": "By the *next day | it was *gone" },
+    { "text": "So no, your money isn't in the vault.", "caps": "So *no, your money | isn't in the *vault" },
+    { "text": "But in the U.S., it is insured, up to two hundred and fifty thousand dollars.", "caps": "But in the U.S. | it is *insured | up to *$250,000" },
+    { "text": "So maybe, don't run.", "caps": "So maybe | *don't run" }
+  ]
+}
