@@ -68,6 +68,7 @@ const HEAD = [0, -148], R = 150;
 const HAIR_FRONT = {
   short: [[-150, -120], [-172, -200], [-140, -290], [-50, -338], [60, -334], [142, -284], [166, -196], [146, -132], [128, -190], [84, -236], [10, -226], [-70, -212], [-112, -176], [-122, -130]],
   swept: [[-148, -130], [-176, -190], [-150, -280], [-70, -336], [40, -350], [150, -312], [176, -240], [140, -214], [156, -150], [126, -196], [60, -222], [-30, -250], [-92, -214], [-124, -140]],
+  slick: [[-150, -150], [-164, -220], [-120, -296], [-10, -330], [110, -302], [164, -226], [150, -150], [132, -212], [84, -258], [30, -262], [0, -236], [-34, -262], [-88, -256], [-130, -210]],
   bun: [[-150, -130], [-166, -210], [-116, -292], [0, -324], [116, -292], [166, -210], [150, -130], [122, -196], [60, -256], [0, -264], [-66, -250], [-122, -196]],
   long: [[-150, -110], [-168, -210], [-116, -298], [0, -328], [116, -298], [168, -210], [150, -110], [124, -190], [70, -252], [-20, -262], [-84, -226], [-126, -170]],
 };
@@ -91,6 +92,7 @@ function hairFront(k, c) {
 }
 function hat(k) {
   if (k === 'flat') { shape(smooth([[-172, -214], [-166, -292], [-60, -346], [70, -336], [168, -262], [176, -220], [0, -232]]), '#6C6B60', { shade: [24, -8] }); shape(smooth([[-20, -226], [90, -256], [196, -224], [204, -192], [80, -206]]), '#57564D'); }
+  if (k === 'boater') { shape(poly([[-116, -240], [-112, -344], [112, -344], [116, -240]]), '#E8D49A', { shade: [26, 0] }); ctx.fillStyle = '#8C2F35'; ctx.fill(poly([[-112, -282], [112, -282], [114, -248], [-114, -248]])); shape(smooth([[-206, -234], [-120, -256], [120, -256], [206, -234], [120, -216], [-120, -216]]), '#E8D49A'); }
   if (k === 'hard') { shape(smooth([[-166, -206], [-150, -300], [0, -364], [150, -300], [166, -206], [0, -222]]), '#D9982F', { shade: [26, -6] }); shape(smooth([[-196, -200], [0, -236], [196, -200], [190, -176], [0, -204], [-190, -176]]), '#D9982F'); }
   if (k === 'farm') { shape(smooth([[-124, -222], [-104, -350], [0, -372], [104, -350], [124, -222], [0, -236]]), '#A98750', { shade: [26, 0] }); shape(smooth([[-234, -198], [-110, -240], [110, -240], [234, -198], [150, -200], [0, -222], [-150, -200]]), '#A98750'); }
 }
@@ -110,7 +112,8 @@ function face(o) {
     if (brow === 'worry') stroke([[x - m * 22, b - 10], [x, b - 4], [x + m * 24, b + 12]], 6);
     if (brow === 'up') stroke([[x - 20, b], [x, b - 10], [x + 20, b]], 6);
   }
-  if (glasses) { for (const m of [-1, 1]) oval(fx + m * 46, ey + 2, 40, 40, 'rgba(255,255,255,.18)', 6); stroke([[fx - 7, ey - 2], [fx, ey - 8], [fx + 7, ey - 2]], 6); }
+  if (glasses === 'shades') { for (const m of [-1, 1]) { shape(smooth([[fx + m * 8, ey - 26], [fx + m * 50, ey - 30], [fx + m * 90, ey - 24], [fx + m * 80, ey + 18], [fx + m * 46, ey + 28], [fx + m * 14, ey + 14]]), '#22222A', { w: 6 }); stroke([[fx + m * 50 - 14, ey + 10], [fx + m * 50 + 6, ey - 16]], 6, 'rgba(255,255,255,.55)'); } stroke([[fx - 10, ey - 20], [fx + 10, ey - 20]], 8); }
+  else if (glasses) { for (const m of [-1, 1]) oval(fx + m * 46, ey + 2, 40, 40, 'rgba(255,255,255,.18)', 6); stroke([[fx - 7, ey - 2], [fx, ey - 8], [fx + 7, ey - 2]], 6); }
   const my = -84, x = fx;
   let m = mouth; if (talk) m = ['open', 'o', 'line', 'open', 'small'][Math.floor(t * 9 + seed) % 5];
   if (m === 'line') stroke([[x - 20, my], [x, my + 1], [x + 20, my - 1]], 7);
@@ -121,7 +124,8 @@ function face(o) {
   if (m === 'o') oval(x, my, 15, 20, C.mouth, 6);
   if (m === 'scream') { const p = smooth([[x - 30, my - 22], [x, my - 30], [x + 30, my - 22], [x + 38, my + 26], [x, my + 36], [x - 38, my + 26]]); shape(p, C.mouth, { w: 7 }); ctx.save(); ctx.clip(p); oval(x, my + 34, 26, 18, C.tongue); ctx.restore(); }
   if (m === 'open' || m === 'grin') { const g = m === 'grin' ? 1.3 : 1, p = smooth([[x - 30 * g, my - 14], [x, my - 10], [x + 30 * g, my - 14], [x + 22 * g, my + 16], [x, my + 26], [x - 22 * g, my + 16]]); shape(p, C.mouth, { w: 7 }); ctx.save(); ctx.clip(p); ctx.fillStyle = C.white; ctx.fillRect(x - 50, my - 22, 100, 15); oval(x, my + 26, 20, 12, C.tongue); ctx.restore(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(p); }
-  if (stache) shape(smooth([[x - 54, -98], [x - 24, -120], [x, -112], [x + 24, -120], [x + 54, -98], [x + 20, -96], [x, -100], [x - 20, -96]]), stache, { w: 5 });
+  if (stache === 'thin') { for (const m of [-1, 1]) stroke([[x + m * 5, -108], [x + m * 26, -110], [x + m * 46, -120]], 8); }
+  else if (stache) shape(smooth([[x - 54, -98], [x - 24, -120], [x, -112], [x + 24, -120], [x + 54, -98], [x + 20, -96], [x, -100], [x - 20, -96]]), stache, { w: 5 });
 }
 const TORSO = [[-60, 4], [-96, 60], [-110, 170], [-112, 270], [-76, 332], [0, 346], [76, 332], [112, 270], [110, 170], [96, 60], [60, 4], [0, -4]];
 function outfit(k, c, c2) {
@@ -187,6 +191,7 @@ export const CAST = {
   grandpa: { hat: 'flat', hair: 'sides', hairC: '#B9B9BC', outfit: 'suit', c: '#7A5A3C', c2: '#3F6B4C', glasses: true, skin: C.peach, seed: 6 },
   curly: { hair: 'curly', hairC: '#2B2530', outfit: 'stripe', c: '#8C2F35', skin: C.brownSkin, seed: 7 },
   pony: { hair: 'pony', hairC: '#1F1F26', outfit: 'sweater', c: '#6FA0D8', seed: 8 },
+  slick: { hair: 'slick', hairC: '#1D1B22', outfit: 'suit', c: '#5C3A72', c2: '#E9B93C', stache: 'thin', skin: C.peach, seed: 10 },   // the con man
   builder: { hat: 'hard', hair: 'short', hairC: '#3B2A20', outfit: 'overalls', c: '#D77F2E', c2: '#3E5573', skin: C.tan, seed: 9 },
 };
 
@@ -273,3 +278,18 @@ export function umbrella(x, y, s, c = '#C23B3B') { at(x, y, s, () => { stroke([[
 /** surprise ticks around a head; (x, y) = centre */
 export function ticks(x, y, r, c = C.white, n = 5, a0 = -2.5, a1 = -0.64) { for (let i = 0; i < n; i++) { const a = lerp(a0, a1, i / (n - 1)); stroke([[x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(a) * (r + 60), y + Math.sin(a) * (r + 60)]], 12, c); } }
 export function night(a = 0.4, c = '18,20,52') { ctx.fillStyle = `rgba(${c},${a})`; ctx.fillRect(-400, -400, W + 800, H + 800); }
+
+/** a sales stand: striped awning, sign, counter. Call back() first, draw the seller, then front(). y = the counter top */
+export function boothBack(x, y, w) { for (const m of [-1, 1]) shape(box(x + m * (w / 2 - 50) - 16, 330, 32, y - 320, 2), '#8A5433'); }
+export function boothFront(x, y, w, sign, c = '#B8323A') {
+  const n = 8, k = w / n; for (let i = 0; i < n; i++) { const a = x - w / 2 + i * k; const q = new Path2D(); q.moveTo(a + 14 - (i * 28) / n, 190); q.lineTo(a + k + 14 - ((i + 1) * 28) / n, 190); q.lineTo(a + k, 350); q.arc(a + k / 2, 350, k / 2, 0, Math.PI); q.closePath(); shape(q, i % 2 ? C.cream : c, { shade: [0, -20], tone: 0.14 }); }
+  board(sign, x, 250, 0.95, -0.02, C.yellow); shape(box(x - w / 2 - 20, y, w + 40, 60, 2), '#B97B4B'); shape(box(x - w / 2, y + 60, w, 1200, 2), '#8A5433', { shade: [30, 0] }); for (let i = 1; i < 5; i++) stroke([[x - w / 2 + i * w / 5, y + 70], [x - w / 2 + i * w / 5, 2200]], 5, 'rgba(25,20,35,.4)');
+}
+export function confetti(t, n = 46, u = 1) { const cs = [C.yellow, C.red, '#4FA3D1', '#E77FB3', '#6CC08B']; for (let i = 0; i < n; i++) { const y = -160 + rnd(i * 2.1) * 500 + t * (520 + rnd(i) * 420); if (y > 1900 || u <= 0) continue; const x = rnd(i * 5.7) * 1080 + Math.sin(t * 3 + i) * 34, a = t * 5 + i; stroke([[x - Math.cos(a) * 15, y - Math.sin(a) * 15], [x + 5, y + 4], [x + Math.cos(a) * 15, y + Math.sin(a) * 15]], 13, cs[i % 5]); } }
+/** brick town house; (x, y) = bottom centre */
+export function brick(x, y, w, h, c = '#9A5544', seed = 0) {
+  shape(box(x - w / 2, y - h, w, h, 3), c, { shade: [26, 0] }); shape(box(x - w / 2 - 14, y - h - 34, w + 28, 44, 3), '#CDB894');
+  for (let i = 0; i < 16; i++) { const bx = x - w / 2 + 26 + rnd(i + seed) * (w - 90), by = y - h + 40 + rnd(i * 3 + seed) * (h - 70); stroke([[bx, by], [bx + 34, by]], 4, 'rgba(25,20,35,.35)'); }
+  const n = Math.max(2, Math.round(w / 130)); for (let yy = y - h + 60; yy < y - 300; yy += 190) for (let i = 0; i < n; i++) { const wx = x - w / 2 + (i + 0.5) * w / n; shape(box(wx - 36, yy, 72, 112, 2), '#C9D3CE', { w: 7 }); stroke([[wx - 36, yy + 56], [wx + 36, yy + 56]], 5); shape(box(wx - 46, yy + 112, 92, 16, 1), '#CDB894', { w: 5 }); }
+}
+export function moth(x, y, s, t) { const f = 0.45 + 0.55 * Math.abs(Math.sin(t * 16)); at(x, y, s, () => { for (const m of [-1, 1]) { ctx.save(); ctx.scale(m * f, 1); shape(smooth([[4, -10], [54, -56], [84, -30], [60, 4], [66, 34], [34, 40], [4, 12]]), '#CDBB9A', { w: 7 }); oval(50, -20, 9, 9, '#7A6247'); ctx.restore(); } oval(0, 2, 11, 30, '#7A6247', 6); stroke([[-3, -26], [-16, -48]], 5); stroke([[3, -26], [16, -48]], 5); }); }

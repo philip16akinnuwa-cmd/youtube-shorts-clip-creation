@@ -1,0 +1,29 @@
+{
+  "title": "How a Ponzi Scheme Works",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Smithsonian Magazine, 'In Ponzi We Trust' (an estimated $15 million in eight months of 1920; 50% promised in 45 days)",
+    "Time, 'First Ponzi Scheme' (Ponzi arrested August 1920)",
+    "Massachusetts Securities Division, 'Ponzi Scheme' (future investors' funds, not profits, pay existing investors)"
+  ],
+  "lines": [
+    { "text": "Give me a hundred dollars,", "caps": "Give me | a *hundred dollars" },
+    { "text": "and in forty-five days, I'll give you a hundred and fifty.", "caps": "and in *45 days | I'll give you *$150" },
+    { "text": "Sounds amazing, right?", "caps": "Sounds *amazing, right?" },
+    { "text": "And then, he actually pays you.", "caps": "And then | he actually *pays you" },
+    { "text": "But he never invested a cent.", "caps": "But he never | *invested a cent" },
+    { "text": "He just took it from the next two people in line.", "caps": "He just *took it | from the next | *two people in line" },
+    { "text": "So you tell your friends, and they tell theirs,", "caps": "So you tell | your *friends | and they | tell *theirs" },
+    { "text": "and now he needs more new people, every single time.", "caps": "and now he needs | *more new people | every *single time" },
+    { "text": "In nineteen twenty, Charles Ponzi pulled in millions this way.", "caps": "In *1920 | Charles *Ponzi | pulled in *millions | this way" },
+    { "text": "Then people started asking for their money back,", "caps": "Then people | started *asking | for their *money back" },
+    { "text": "and there was nothing there.", "caps": "and there was | *nothing there" },
+    { "text": "So if somebody promises you big money with no risk,", "caps": "So if somebody | *promises you | *big money | with *no risk" },
+    { "text": "you're not the investor. You're the payout.", "caps": "you're *not | the investor | You're the *payout" }
+  ]
+}

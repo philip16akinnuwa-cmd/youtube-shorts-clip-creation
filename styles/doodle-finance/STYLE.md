@@ -36,11 +36,13 @@ Captions: 2-4 words, one yellow word, at y 1400. Keep faces and key props betwee
 - `eyes`: `n wide happy closed squeeze` · `mouth`: `line smile frown wobble small o open grin scream` · `brow`: `up worry angry`
 - `talk: true` moves the mouth · `look` -1..1 turns the face · `legs`: `true`, `false` (behind a desk), `'run'` · `back: true` = from behind
 - arms are `[handX, handY, bend]` from the neck; presets `K.ARM.down/hip/up/head/out(side)` · `holdL/holdR` draws a prop at the hand
-- cast: `penny` (host), `banker guy farmer lady grandpa curly pony builder`. Mix any `hair` (`short swept bun long pony curly sides bald`),
-  `hat` (`flat hard farm`), `outfit` (`suit shirt sweater stripe dress overalls`), `skin`, `c`, `c2` for new people.
+- cast: `penny` (host), `slick` (the con man), `banker guy farmer lady grandpa curly pony builder`. Mix any `hair` (`short swept slick bun long pony curly sides bald`),
+  `hat` (`flat hard farm boater`), `outfit` (`suit shirt sweater stripe dress overalls`), `skin`, `c`, `c2` for new people.
 
-**Money** `bill stack coins` · **Sets** `room street bank vault desk house monitor skyline cloud bush flat glow rays night`
-**Graphics** `bubble board title hand crash ticks umbrella ground` · **New props** `K.shape(path, fill, { shade: [dx, dy] })` with `K.box`, `K.poly`, `K.smooth`.
+`glasses`: `true` or `'shades'` · `stache`: a colour or `'thin'`
+
+**Money** `bill stack coins` · **Sets** `room street bank vault desk house monitor skyline brick boothBack boothFront cloud bush flat glow rays night`
+**Graphics** `bubble board title hand crash ticks umbrella confetti moth ground` · **New props** `K.shape(path, fill, { shade: [dx, dy] })` with `K.box`, `K.poly`, `K.smooth`.
 
 ## Make a new video
 Copy `example/` to a new folder, then, from inside it:

@@ -8,7 +8,7 @@ setCtx(document.getElementById('cv').getContext('2d')); const c = ctx;
 c.fillStyle = '#EFE8D8'; c.fillRect(0, 0, 1800, 2000);
 const h = (s, x, y, z = 46) => K.hand(s, x, y, z, C.ink, { align: 'left' });
 K.title('DOODLE FINANCE', 900, 90, 110, C.yellow); h('The cast', 50, 200, 64);
-Object.entries(K.CAST).forEach(([k, p], i) => { const x = 110 + i * 197; K.ground(x, 620, 80); K.person({ ...p, x, y: 400, s: 0.37, still: true, t: 1, look: 0.3, mouth: 'smile' }); K.hand(k, x, 665, 42); });
+Object.entries(K.CAST).forEach(([k, p], i) => { const x = 100 + i * 178; K.ground(x, 620, 74); K.person({ ...p, x, y: 400, s: 0.37, still: true, t: 1, look: 0.3, mouth: 'smile' }); K.hand(k, x, 665, 42); });
 h('Faces', 50, 750, 64);
 [['calm', {}], ['happy', { eyes: 'happy', mouth: 'grin' }], ['worried', { brow: 'worry', mouth: 'wobble', sweat: 1 }], ['angry', { brow: 'angry', mouth: 'frown' }], ['shock', { eyes: 'wide', mouth: 'scream', brow: 'worry' }], ['ouch', { eyes: 'squeeze', mouth: 'open' }], ['smug', { eyes: 'closed', mouth: 'smile', brow: 'up', look: 0.6 }]].forEach(([k, f], i) => { const x = 160 + i * 246; c.save(); c.beginPath(); c.rect(x - 120, 770, 240, 270); c.clip(); K.person({ ...K.CAST.guy, x, y: 1000, s: 0.6, still: true, t: 1, legs: false, armL: null, armR: null, skin: i % 2 ? C.tan : C.white, ...f }); c.restore(); K.hand(k, x, 1075, 42); });
 h('Props and sets', 50, 1160, 64);

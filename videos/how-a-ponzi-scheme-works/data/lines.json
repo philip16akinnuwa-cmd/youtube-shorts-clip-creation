@@ -1,0 +1,85 @@
+{
+ "duration": 34.492,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Give me a hundred dollars,",
+   "start": 0.3,
+   "end": 1.62
+  },
+  {
+   "i": 1,
+   "text": "and in forty-five days, I'll give you a hundred and fifty.",
+   "start": 1.9,
+   "end": 5.325
+  },
+  {
+   "i": 2,
+   "text": "Sounds amazing, right?",
+   "start": 5.545,
+   "end": 6.778
+  },
+  {
+   "i": 3,
+   "text": "And then, he actually pays you.",
+   "start": 6.998,
+   "end": 8.658
+  },
+  {
+   "i": 4,
+   "text": "But he never invested a cent.",
+   "start": 8.878,
+   "end": 10.515
+  },
+  {
+   "i": 5,
+   "text": "He just took it from the next two people in line.",
+   "start": 10.735,
+   "end": 13.162
+  },
+  {
+   "i": 6,
+   "text": "So you tell your friends, and they tell theirs,",
+   "start": 13.382,
+   "end": 15.592
+  },
+  {
+   "i": 7,
+   "text": "and now he needs more new people, every single time.",
+   "start": 15.982,
+   "end": 19.192
+  },
+  {
+   "i": 8,
+   "text": "In nineteen twenty, Charles Ponzi pulled in millions this way.",
+   "start": 19.412,
+   "end": 23.282
+  },
+  {
+   "i": 9,
+   "text": "Then people started asking for their money back,",
+   "start": 23.502,
+   "end": 25.882
+  },
+  {
+   "i": 10,
+   "text": "and there was nothing there.",
+   "start": 26.352,
+   "end": 27.528
+  },
+  {
+   "i": 11,
+   "text": "So if somebody promises you big money with no risk,",
+   "start": 27.748,
+   "end": 30.678
+  },
+  {
+   "i": 12,
+   "text": "you're not the investor. You're the payout.",
+   "start": 30.978,
+   "end": 33.372
+  }
+ ]
+}
