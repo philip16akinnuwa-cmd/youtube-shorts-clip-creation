@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Doodle Finance style sheet</title>
+<style>@font-face{font-family:'Caveat Brush';src:url(fonts/CaveatBrush.woff2)}@font-face{font-family:Montserrat;font-weight:900;src:url(fonts/Montserrat-Black.woff2)}body{margin:0}</style>
+<canvas id="cv" width="1800" height="2000"></canvas>
+<script type="module">
+import { C, ctx, setCtx } from './src/core/lib.js'; import * as K from './src/core/kit.js';
+await Promise.all([document.fonts.load('400 50px "Caveat Brush"'), document.fonts.load('900 50px Montserrat')]);
+setCtx(document.getElementById('cv').getContext('2d')); const c = ctx;
+c.fillStyle = '#EFE8D8'; c.fillRect(0, 0, 1800, 2000);
+const h = (s, x, y, z = 46) => K.hand(s, x, y, z, C.ink, { align: 'left' });
+K.title('DOODLE FINANCE', 900, 90, 110, C.yellow); h('The cast', 50, 200, 64);
+Object.entries(K.CAST).forEach(([k, p], i) => { const x = 110 + i * 197; K.ground(x, 620, 80); K.person({ ...p, x, y: 400, s: 0.37, still: true, t: 1, look: 0.3, mouth: 'smile' }); K.hand(k, x, 665, 42); });
+h('Faces', 50, 750, 64);
+[['calm', {}], ['happy', { eyes: 'happy', mouth: 'grin' }], ['worried', { brow: 'worry', mouth: 'wobble', sweat: 1 }], ['angry', { brow: 'angry', mouth: 'frown' }], ['shock', { eyes: 'wide', mouth: 'scream', brow: 'worry' }], ['ouch', { eyes: 'squeeze', mouth: 'open' }], ['smug', { eyes: 'closed', mouth: 'smile', brow: 'up', look: 0.6 }]].forEach(([k, f], i) => { const x = 160 + i * 246; c.save(); c.beginPath(); c.rect(x - 120, 770, 240, 270); c.clip(); K.person({ ...K.CAST.guy, x, y: 1000, s: 0.6, still: true, t: 1, legs: false, armL: null, armR: null, skin: i % 2 ? C.tan : C.white, ...f }); c.restore(); K.hand(k, x, 1075, 42); });
+h('Props and sets', 50, 1160, 64);
+K.bank(260, 1560, 0.48); K.house(650, 1555, 0.6); K.at(950, 1420, 0.36, () => K.monitor(0, 0, 1, '#1F6E3B', () => K.title('$42B', 0, 0, 150))); K.umbrella(1260, 1390, 0.36); K.stack(1250, 1555, 2, 0.65); K.vault(1600, 1400, 130, 0.3, () => { K.flat('#E3A93B'); });
+K.bill(140, 1690, 0.85, -0.08, '100'); K.stack(390, 1750, 3, 0.9); K.coins(590, 1750, 5, 1); K.board('SOLD', 800, 1700, 0.9, -0.06, C.red, C.white); K.bubble('Explained simply', 1150, 1670, 54, 1090, 1765); K.crash([[1370, 1640], [1440, 1700], [1490, 1660], [1570, 1740], [1610, 1710], [1700, 1770]], 1, 14); 
+h('Palette', 50, 1860, 64); ['ink', 'white', 'cream', 'peach', 'tan', 'brownSkin', 'red', 'yellow', 'gold', 'money', 'moneyDark', 'blue'].forEach((k, i) => { K.shape(K.box(290 + i * 124, 1815, 100, 90, 3), C[k]); K.hand(k, 340 + i * 124, 1945, 30); });
+document.title = 'ready';
+</script>

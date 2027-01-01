@@ -1,0 +1,97 @@
+{
+ "duration": 41.845,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "So you put a hundred dollars in the bank.",
+   "start": 0.3,
+   "end": 2.37
+  },
+  {
+   "i": 1,
+   "text": "And it just sits there in a vault, right?",
+   "start": 2.59,
+   "end": 4.336
+  },
+  {
+   "i": 2,
+   "text": "Nope.",
+   "start": 4.556,
+   "end": 5.131
+  },
+  {
+   "i": 3,
+   "text": "The bank keeps a little bit,",
+   "start": 5.351,
+   "end": 6.511
+  },
+  {
+   "i": 4,
+   "text": "and lends the rest to some guy buying a house.",
+   "start": 6.951,
+   "end": 9.55
+  },
+  {
+   "i": 5,
+   "text": "And that works fine, as long as everybody stays calm.",
+   "start": 9.77,
+   "end": 13.04
+  },
+  {
+   "i": 6,
+   "text": "But then one person gets nervous, and wants their cash back.",
+   "start": 13.26,
+   "end": 16.787
+  },
+  {
+   "i": 7,
+   "text": "So their neighbor does too, and suddenly the whole town is in line.",
+   "start": 17.007,
+   "end": 20.741
+  },
+  {
+   "i": 8,
+   "text": "That's called a bank run.",
+   "start": 20.961,
+   "end": 22.228
+  },
+  {
+   "i": 9,
+   "text": "In twenty twenty-three, customers tried to pull forty-two billion dollars",
+   "start": 22.448,
+   "end": 27.051
+  },
+  {
+   "i": 10,
+   "text": "out of Silicon Valley Bank, in one single day.",
+   "start": 27.051,
+   "end": 30.039
+  },
+  {
+   "i": 11,
+   "text": "By the next day, it was gone.",
+   "start": 30.259,
+   "end": 31.834
+  },
+  {
+   "i": 12,
+   "text": "So no, your money isn't in the vault.",
+   "start": 32.054,
+   "end": 34.221
+  },
+  {
+   "i": 13,
+   "text": "But in the U.S., it is insured, up to two hundred and fifty thousand dollars.",
+   "start": 34.441,
+   "end": 39.268
+  },
+  {
+   "i": 14,
+   "text": "So maybe, don't run.",
+   "start": 39.488,
+   "end": 40.725
+  }
+ ]
+}
